@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+  --hero-grad-1: #102a43;
+  --hero-grad-2: #0b7285;
+  --hero-grad-3: #f08c00;
+}
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background:
+    radial-gradient(circle at 5% 10%, rgba(240, 140, 0, 0.16), transparent 28%),
+    radial-gradient(circle at 95% 90%, rgba(11, 114, 133, 0.2), transparent 22%),
+    linear-gradient(120deg, rgba(16, 42, 67, 0.08), rgba(255, 255, 255, 0.8));
+  min-height: 100vh;
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.glass-panel {
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-card {
+  color: #fff;
+  transform: translateY(10px);
+  opacity: 0;
+  animation: cardRise 0.55s ease forwards;
+}
+
+.stat-value {
+  background: linear-gradient(135deg, var(--hero-grad-1), var(--hero-grad-2));
+}
+
+.stat-stockout {
+  background: linear-gradient(135deg, #d9480f, #f08c00);
+}
+
+.stat-category {
+  background: linear-gradient(135deg, #2f9e44, #087f5b);
+}
+
+[data-bs-theme="dark"] body {
+  background:
+    radial-gradient(circle at 5% 10%, rgba(240, 140, 0, 0.25), transparent 30%),
+    radial-gradient(circle at 95% 90%, rgba(11, 114, 133, 0.3), transparent 30%),
+    linear-gradient(120deg, rgba(16, 42, 67, 0.8), rgba(22, 27, 34, 0.95));
+}
+
+@keyframes cardRise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-responsive {
+    font-size: 0.9rem;
+  }
+}

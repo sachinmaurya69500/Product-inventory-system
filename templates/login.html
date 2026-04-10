@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Login | Inventory{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-75">
+  <div class="col-md-5 col-lg-4">
+    <div class="card border-0 shadow-lg glass-panel">
+      <div class="card-body p-4">
+        <h3 class="mb-3 text-center">Inventory Login</h3>
+        <p class="text-body-secondary text-center">Sign in to manage products and stock.</p>
+        <form method="post" action="{{ url_for('login') }}">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" name="username" id="username" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" name="password" id="password" class="form-control" required />
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Sign In</button>
+        </form>
+        <p class="mt-3 mb-0 text-center">
+          New here? <a href="{{ url_for('register') }}">Create account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

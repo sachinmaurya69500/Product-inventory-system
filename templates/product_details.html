@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Product Details | Inventory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">{{ product.name }}</h3>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">SKU</small><h5>{{ product.sku }}</h5></div></div></div>
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">Category</small><h5>{{ product.category }}</h5></div></div></div>
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">Supplier</small><h5>{{ product.supplier_name }}</h5></div></div></div>
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">Price</small><h5>${{ '%.2f'|format(product.price) }}</h5></div></div></div>
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">Quantity</small><h5>{{ product.quantity_in_stock }}</h5></div></div></div>
+  <div class="col-md-4"><div class="card border-0 shadow-sm"><div class="card-body"><small class="text-body-secondary">Minimum Threshold</small><h5>{{ product.minimum_threshold }}</h5></div></div></div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-transparent">
+    <h6 class="mb-0">Stock Change Log</h6>
+  </div>
+  <div class="table-responsive">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Change</th>
+          <th>New Qty</th>
+          <th>Reason</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+          <tr>
+            <td>{{ log.username }} <span class="text-body-secondary">({{ log.role }})</span></td>
+            <td>{{ log.change_amount }}</td>
+            <td>{{ log.new_quantity }}</td>
+            <td>{{ log.reason }}</td>
+            <td>{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') if log.timestamp else '' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-body-secondary py-3">No logs for this product yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
